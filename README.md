@@ -14,8 +14,7 @@
 3. [End-to-End P2P Process Architecture](#3-end-to-end-p2p-process-architecture)
 4. [Step-by-Step Execution Walkthrough](#4-step-by-step-execution-walkthrough)
 5. [MM–FI Integration & Accounting Impact](#5-mmfi-integration--accounting-impact)
-6. [Key Learnings & Resume Bullet Points](#6-key-learnings--resume-bullet-points)
-7. [Repository Structure](#7-repository-structure)
+6. [Repository Structure](#6-repository-structure)
 
 ---
 
@@ -180,7 +179,7 @@ flowchart TD
 - Price control `V` means every GR or IR at a different price revalues the stock automatically.
 - The material must exist at plant `2401` and storage location `RM01`, otherwise it cannot be used in a PR or PO.
 
-![Screenshot - MM01 Material Master](./images/mm01.png)
+![Screenshot - MM01 Material Master](./Images/mm01.png)
 
 ---
 
@@ -202,7 +201,7 @@ flowchart TD
 - The FI role is required to post invoices, and the Purchasing role is required to create POs.
 - The reconciliation account in the FI role ties the vendor sub-ledger to the G/L control account.
 
-![Screenshot - BP Business Partner](./images/bp.png)
+![Screenshot - BP Business Partner](./Images/bp.png)
 
 ---
 
@@ -223,7 +222,7 @@ flowchart TD
 
 **Result:** System message **"Purchase requisition number 0010002502 created"**.
 
-![Screenshot - ME51N Purchase Requisition](./images/me51n.png)
+![Screenshot - ME51N Purchase Requisition](./Images/me51n.png)
 
 ---
 
@@ -247,7 +246,7 @@ flowchart TD
 - Item is stock-relevant (no account assignment), so the GR posts to inventory.
 - The PR status updates to "PO created" and the PO is linked back to the PR.
 
-![Screenshot - ME21N Purchase Order](./images/me21n.png)
+![Screenshot - ME21N Purchase Order](./Images/me21n.png)
 
 ---
 
@@ -275,7 +274,7 @@ flowchart TD
 - An **Accounting Document** is generated automatically (see Section 5), visible via *View details* / `FB03`.
 - PO history of `4600002091` now shows the GR.
 
-![Screenshot - MIGO Goods Receipt](./images/migo.png)
+![Screenshot - MIGO Goods Receipt](./Images/migo.png)
 
 ---
 
@@ -314,7 +313,7 @@ If a variance exceeds the tolerance limits configured in `OMR6`, the system bloc
 - The vendor line item for `7220003481` is visible in `FBL1N`.
 - The PO history shows the invoice receipt next to the GR.
 
-![Screenshot - MIRO Invoice Verification](./images/miro.png)
+![Screenshot - MIRO Invoice Verification](./Images/miro.png)
 
 ---
 
@@ -420,31 +419,12 @@ In S/4HANA, financial postings from MM land in the **Universal Journal (`ACDOCA`
 
 ---
 
-## 6. Key Learnings & Resume Bullet Points
-
-### Key Learnings
-- **Master data quality drives everything.** Valuation class, price control and the vendor reconciliation account determine every later posting.
-- **GR/IR clearing is the health indicator of P2P.** A zero balance for matched documents confirms a clean 3-way match.
-- **Automatic account determination removes manual accounting.** Valuation class, valuation modifier and transaction key decide the G/L account (here `12610000` for inventory).
-- **Business Partner is the single master data entry in S/4HANA** for vendors, synchronised to classic vendor tables through CVI.
-- **Tax code on the invoice affects the vendor payable but not the inventory value.**
-- **Every step is traceable** through PO history, document flow and the Universal Journal.
-
-### Resume Bullet Points (ATS-Friendly)
-
-- Executed an end-to-end **Procure-to-Pay (P2P)** cycle in **SAP S/4HANA MM** for **Arvind Motors Ltd. (Company Code `SH89`, Plant `2401`)**, covering Material Master (`MM01`), Business Partner (`BP`), Purchase Requisition (`ME51N`), Purchase Order (`ME21N`), Goods Receipt (`MIGO`) and Invoice Verification (`MIRO`).
-- Created **`SAJ2` raw material master (500707)** with Valuation Class `3000` and Moving Average Price control, and configured vendor **Business Partner 7220003481** with `FLVN00` (FI) and `FLVN01` (Purchasing) roles for Purchasing Org `261`.
-- Processed PR `0010002502` into Standard PO `4600002091`, posted Goods Receipt (movement type `101`, material document `6000000490`) and verified invoice `5220260158` with tax code `I1` using **3-way match (PO–GR–IR)**.
-- Analysed **MM–FI integration** by tracing automatic postings (`BSX` to inventory G/L `12610000`, `WRX` GR/IR clearing, vendor sub-ledger) through `ME23N`, `MMBE` and `FB03`, validating real-time inventory valuation and payable creation.
-
----
-
-## 7. Repository Structure
+## 6. Repository Structure
 
 ```
 sap-s4hana-p2p-arvind-motors/
 ├── README.md
-└── images/
+└── Images/
     ├── bp.png      # BP 7220003481, role FLVN01
     ├── mm01.png    # Material 500707 created
     ├── me51n.png   # PR 0010002502 created
